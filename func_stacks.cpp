@@ -1,5 +1,6 @@
 #include "stack.h"
 
+// TODO: define definition in header file
 
 wrongs stackPush(stacks_t* stk, stackElem_t elem) {
     ASSERT_OK(stk);
@@ -56,6 +57,7 @@ bool is_poizon(stackElem_t elem) {
     return false;
 }
 
+// FIXME: return error code, write popped value via ptr
 stackElem_t stackPop(stacks_t* stk) {
     ASSERT_OK(stk);
     if (stk->size <= 0)
@@ -155,6 +157,7 @@ void printfWrongs(enum wrongs wrong, stacks_t* stk, FILE* file) {
         case WRONG_TYPE:        wrong_name = "wrong type in program"; break;
         case DEAD_CANARY:       wrong_name = "canary was dead"; break;
         case DEAD_HASH:         wrong_name = "hash was wrong calculated"; break;
+				// TODO: default: break;
     }
     fprintf(file, "stacks_t \"%s\" [%p] created by %s at %d with WRONG [%s]\n", stk->name,
                                                                                 (void*)stk,
